@@ -3,6 +3,7 @@ using OpenQA.Selenium.Support.UI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -91,6 +92,11 @@ namespace Swag_Labs_N2N_Testing.Pages
         public void RefreshPage()
         {
             _driver.Navigate().Refresh();
+        }
+
+        internal void ClickAddToCartByIndex(int v)
+        {
+            _driver.FindElements(_addToCartButtons)[v].Click();
         }
     }
 }
