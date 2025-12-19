@@ -173,5 +173,7 @@ namespace Swag_Labs_N2N_Testing.Tests
 
             Assert.That(newNames, Is.EqualTo(initialNames), "Error User was able to sort, but they should be broken!");
         }
+
+        //TODO: Testing the siderbar functionality for different users
     }
 }
