@@ -92,5 +92,51 @@ namespace Swag_Labs_N2N_Testing.Tests
             Assert.IsTrue(hasBrokenImages, "Problem User should have broken images, but none were found.");
         }
 
+        [Test]
+        public void StandardUser_SortHighToLow_ShouldReorderPrices()
+        {
+            _loginPage.Login(Credentials.StandardUser, Credentials.Password);
+            _inventoryPage.SelectSortOption("hilo");
+
+            var actualPrices = _inventoryPage.GetItemPrices();
+            var expectedPrices = actualPrices.OrderByDescending(p => p).ToList();
+
+            Assert.That(actualPrices, Is.EqualTo(expectedPrices));
+        }
+
+        [Test]
+        public void StandardUser_RemoveItem_ShouldResetButtonState()
+        {
+            _loginPage.Login(Credentials.StandardUser, Credentials.Password);
+            _inventoryPage.ClickFirstAddToCart();
+
+            Assert.IsTrue(_inventoryPage.IsFirstButtonRemove(), "Button did not change to Remove.");
+
+            _inventoryPage.ClickRemoveButton();
+
+            Assert.IsTrue(_inventoryPage.IsFirstButtonAddToCart(), "Button did not revert to Add to Cart.");
+        }
+
+        [Test]
+        public void StandardUser_AddToCart_ShouldUpdateBadgeCount()
+        {
+            _loginPage.Login(Credentials.StandardUser, Credentials.Password);
+
+            Assert.That(_inventoryPage.GetCartBadgeCount(), Is.EqualTo(0), "Cart should be empty initially.");
+
+            _inventoryPage.ClickFirstAddToCart();
+
+            Assert.That(_inventoryPage.GetCartBadgeCount(), Is.EqualTo(1), "Cart badge did not update to 1.");
+        }
+
+        [Test]
+        public void StandardUser_ClickItemName_ShouldNavigateToDetails()
+        {
+            _loginPage.Login(Credentials.StandardUser, Credentials.Password);
+            _inventoryPage.ClickItemName(0);
+
+            Assert.IsTrue(_driver.Url.Contains("inventory-item.html"), "Clicking item name did not navigate to details page.");
+        }
+
     }
 }

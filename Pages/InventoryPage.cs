@@ -17,6 +17,8 @@ namespace Swag_Labs_N2N_Testing.Pages
         private By _addToCartButtons = By.CssSelector("button[id^='add-to-cart']");
         private By _removeButtons = By.CssSelector("button[id^='remove']");
         private By _itemImages = By.CssSelector("img.inventory_item_img");
+        private By _cartBadge = By.ClassName("shopping_cart_badge");
+        private By _itemLinks = By.CssSelector(".inventory_item_name");
 
         public InventoryPage(IWebDriver driver) : base(driver) { }
 
@@ -57,6 +59,39 @@ namespace Swag_Labs_N2N_Testing.Pages
             return _driver.FindElements(_itemImages)
                           .Select(e => e.GetAttribute("src"))
                           .ToList()!;
+        }
+
+        public int GetCartBadgeCount()
+        {
+            try
+            {
+                string count = _driver.FindElement(_cartBadge).Text;
+                return int.Parse(count);
+            }
+            catch (NoSuchElementException)
+            {
+                return 0;
+            }
+        }
+
+        public void ClickRemoveButton()
+        {
+            _driver.FindElements(_removeButtons).First().Click();
+        }
+
+        public bool IsFirstButtonAddToCart()
+        {
+            return _driver.FindElements(_addToCartButtons).Count > 0;
+        }
+
+        public void ClickItemName(int index)
+        {
+            _driver.FindElements(_itemLinks)[index].Click();
+        }
+
+        public void RefreshPage()
+        {
+            _driver.Navigate().Refresh();
         }
     }
 }
