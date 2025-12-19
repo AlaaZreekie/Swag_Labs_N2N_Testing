@@ -138,5 +138,40 @@ namespace Swag_Labs_N2N_Testing.Tests
             Assert.IsTrue(_driver.Url.Contains("inventory-item.html"), "Clicking item name did not navigate to details page.");
         }
 
+        [Test]
+        public void StandardUser_AddMultipleItems_ShouldAccumulateBadgeCount()
+        {
+            _loginPage.Login(Credentials.StandardUser, Credentials.Password);
+            _inventoryPage.ClickFirstAddToCart();
+            _inventoryPage.ClickAddToCartByIndex(1); // Click the second item
+
+            Assert.That(_inventoryPage.GetCartBadgeCount(), Is.EqualTo(2), "Cart badge should show 2 items.");
+        }
+
+        [Test]
+        public void StandardUser_RefreshPage_ShouldPersistCartState()
+        {
+            _loginPage.Login(Credentials.StandardUser, Credentials.Password);
+            _inventoryPage.ClickFirstAddToCart();
+
+            Assert.IsTrue(_inventoryPage.IsFirstButtonRemove());
+
+            _inventoryPage.RefreshPage();
+
+            Assert.IsTrue(_inventoryPage.IsFirstButtonRemove(), "Button reset to 'Add' after refresh. State was not saved.");
+            Assert.That(_inventoryPage.GetCartBadgeCount(), Is.EqualTo(1), "Badge count lost after refresh.");
+        }
+
+        [Test]
+        public void ErrorUser_Sorting_ShouldFail()
+        {
+            _loginPage.Login(Credentials.ErrorUser, Credentials.Password);
+            var initialNames = _inventoryPage.GetItemNames();
+
+            _inventoryPage.SelectSortOption("za");
+            var newNames = _inventoryPage.GetItemNames();
+
+            Assert.That(newNames, Is.EqualTo(initialNames), "Error User was able to sort, but they should be broken!");
+        }
     }
 }
