@@ -7,25 +7,32 @@ using System.Threading.Tasks;
 
 namespace Swag_Labs_N2N_Testing.Pages
 {
-    public class LoginPage
+    public class LoginPage : BasePage
     {
-        private IWebDriver driver;
+        private By _usernameField = By.Id("user-name");
+        private By _passwordField = By.Id("password");
+        private By _loginButton = By.Id("login-button");
+        private By _errorMessage = By.CssSelector("h3[data-test='error']");
 
-        // Elements
-        private IWebElement UsernameField => driver.FindElement(By.Id("user-name"));
-        private IWebElement PasswordField => driver.FindElement(By.Id("password"));
-        private IWebElement LoginButton => driver.FindElement(By.Id("login-button"));
-
-        public LoginPage(IWebDriver driver)
+        public LoginPage(IWebDriver driver) : base(driver)
         {
-            this.driver = driver;
+            
         }
 
         public void Login(string username, string password)
         {
-            UsernameField.SendKeys(username);
-            PasswordField.SendKeys(password);
-            LoginButton.Click();
+            WaitAndFindElement(_usernameField).Clear();
+            WaitAndFindElement(_usernameField).SendKeys(username);
+
+            WaitAndFindElement(_passwordField).Clear();
+            WaitAndFindElement(_passwordField).SendKeys(password);
+
+            WaitAndFindElement(_loginButton).Click();
+        }
+
+        public string GetErrorMessage()
+        {
+            return WaitAndFindElement(_errorMessage).Text;
         }
     }
 }
