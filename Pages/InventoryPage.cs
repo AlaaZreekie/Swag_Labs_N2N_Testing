@@ -88,7 +88,6 @@ namespace Swag_Labs_N2N_Testing.Pages
         {
             _driver.FindElements(_itemLinks)[index].Click();
         }
-
         public void RefreshPage()
         {
             _driver.Navigate().Refresh();
